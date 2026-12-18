@@ -6,7 +6,7 @@ RUN apt-get update \
 	&& apt-get install -y --no-install-recommends git unzip \
 	&& rm -rf /var/lib/apt/lists/*
 
-COPY --from=docker.io/mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /usr/local/bin/
+COPY --from=ghcr.io/mlocati/install-php-extensions:0.12 /usr/bin/install-php-extensions /usr/local/bin/
 # Scribunto needs luasandbox on arm64 hosts: its bundled Lua binaries for Linux are x86 only.
 RUN install-php-extensions apcu ast calendar gd intl luasandbox mysqli opcache zip
 
