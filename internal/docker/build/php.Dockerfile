@@ -1,12 +1,16 @@
 # syntax=docker/dockerfile:1
 ARG PHP_VERSION
+
+# A stage of its own, since Dependabot updates only the images in FROM lines.
+FROM ghcr.io/mlocati/install-php-extensions:0.12 AS installer
+
 FROM docker.io/library/php:${PHP_VERSION}-apache
 
 RUN apt-get update \
 	&& apt-get install -y --no-install-recommends git unzip \
 	&& rm -rf /var/lib/apt/lists/*
 
-COPY --from=ghcr.io/mlocati/install-php-extensions:0.12 /usr/bin/install-php-extensions /usr/local/bin/
+COPY --from=installer /usr/bin/install-php-extensions /usr/local/bin/
 # Scribunto needs luasandbox on arm64 hosts: its bundled Lua binaries for Linux are x86 only.
 RUN install-php-extensions apcu ast calendar gd intl luasandbox mysqli opcache zip
 
