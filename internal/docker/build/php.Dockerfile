@@ -2,7 +2,7 @@
 ARG PHP_VERSION
 
 # A stage of its own, since Dependabot updates only the images in FROM lines.
-FROM ghcr.io/mlocati/install-php-extensions:0.12 AS installer
+FROM ghcr.io/mlocati/install-php-extensions:0.13 AS installer
 
 FROM docker.io/library/php:${PHP_VERSION}-apache
 
